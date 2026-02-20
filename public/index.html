@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hypex Community - Verificação</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #0d1117;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ===== Banner ===== */
+.banner {
+    width: 100%;
+    height: 300px;
+    background: url("https://cdn.discordapp.com/attachments/1472980823107047544/1472980943663796244/42c2c58cde0a82497ccb50522349782d.png?ex=6999d1e7&is=69988067&hm=7dda282ad6ad8fa2f28c44e80a250be16ee97d1735e25202b78b670d4c51e0c9&") center/cover no-repeat;
+    position: relative;
+}
+
+.banner::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), #0d1117);
+}
+
+/* ===== Card ===== */
+.container {
+    display: flex;
+    justify-content: center;
+    margin-top: -80px;
+    padding: 20px;
+}
+
+.card {
+    background: #161b22;
+    border-radius: 20px;
+    padding: 40px;
+    width: 400px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0, 102, 255, 0.3);
+    animation: fadeIn 1.2s ease forwards;
+    transform: translateY(20px);
+    opacity: 0;
+}
+
+.logo {
+    width: 120px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    transition: 0.4s;
+}
+
+.logo:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+h1 {
+    margin-bottom: 10px;
+    font-size: 26px;
+    background: linear-gradient(90deg, #00aaff, #0044ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+p {
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+/* ===== Botões ===== */
+.btn {
+    display: inline-block;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.verify {
+    background: linear-gradient(90deg, #007bff, #0044ff);
+    color: white;
+    box-shadow: 0 0 20px rgba(0, 102, 255, 0.6);
+}
+
+.verify:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 35px rgba(0, 102, 255, 1);
+}
+
+.verify:active {
+    transform: scale(0.95);
+}
+
+.invite {
+    margin-top: 15px;
+    display: block;
+    background: #0d1117;
+    border: 2px solid #007bff;
+    color: #007bff;
+}
+
+.invite:hover {
+    background: #007bff;
+    color: white;
+}
+
+/* ===== Animação ===== */
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Footer ===== */
+.footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #555;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="banner"></div>
+
+<div class="container">
+    <div class="card">
+        <img class="logo" src="https://cdn.discordapp.com/attachments/1472980823107047544/1472980944528085103/Hypec.png?ex=6999d1e7&is=69988067&hm=1747c401a602e549ba03f03d92b7ff0d783c67583a84cd3650f7c86c52fd1bf0&" alt="Logo">
+
+        <h1>Hypex Community</h1>
+        <p>Clique abaixo para verificar sua conta e liberar acesso completo ao servidor.</p>
+
+        <a id="verifyBtn" class="btn verify">Verificar com Discord</a>
+        <a href="https://discord.gg/hypexcommunity" target="_blank" class="btn invite">Entrar no Servidor</a>
+    </div>
+</div>
+
+<div class="footer">
+    © 2026 Hypex Community • Sistema de Verificação Oficial
+</div>
+
+<script>
+const clientID = "1474432301076054056";
+const redirectURI = encodeURIComponent("http://localhost:3000/callback");
+
+const url = `https://discord.com/oauth2/authorize?client_id=${clientID}&response_type=code&redirect_uri=${redirectURI}&scope=identify`;
+
+document.getElementById("verifyBtn").href = url;
+</script>
+
+</body>
+</html>
